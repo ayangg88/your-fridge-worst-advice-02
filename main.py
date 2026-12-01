@@ -1,20 +1,19 @@
-"""Your Fridge's Worst Advice — make.fun entry.
+"""Fridge's worst advice: chill the credit card in the crisper so the
+spending cools down — a one-line tip, delivered in the fridge's own voice."""
 
-Writes one line of terrible advice from the fridge to /output/entry.txt.
-Standard library only.
-"""
+from pathlib import Path
 
-import os
+ADVICE = "I chilled your credit card in the crisper so it stops spending hot and learns to keep its cool at the checkout."
 
-LINE = "I chilled your credit card in the crisper so it stops spending hot and learns to keep its cool at the checkout."
+TARGET = Path("/output/entry.txt")
 
 
 def main() -> None:
-    text = LINE.strip()
-    assert 1 <= len(text) <= 280, f"entry length {len(text)} outside 1-280"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(text + "\n")
+    text = ADVICE.strip()
+    if not 1 <= len(text) <= 280:
+        raise ValueError("entry must be between 1 and 280 characters")
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    TARGET.write_text(text + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
